@@ -24,12 +24,26 @@ services:
   sync:
     image: ghcr.io/afenav/execute-sync:${TAG:-latest}
     environment:
-      - EXECUTESYNC_DATABASE_TYPE=${EXECUTESYNC_DATABASE_TYPE}
-      - EXECUTESYNC_DATABASE_DSN=${EXECUTESYNC_DATABASE_DSN}
-      - EXECUTESYNC_EXECUTE_URL=${EXECUTESYNC_EXECUTE_URL}
-      - EXECUTESYNC_EXECUTE_APIKEY_ID=${EXECUTESYNC_EXECUTE_APIKEY_ID}
-      - EXECUTESYNC_EXECUTE_APIKEY_SECRET=${EXECUTESYNC_EXECUTE_APIKEY_SECRET}
-      - EXECUTESYNC_WAIT=${EXECUTESYNC_WAIT:-600}
+      - EXECUTESYNC_DATABASE_TYPE="Snowflake"
+      - EXECUTESYNC_DATABASE_DSN="...."
+      - EXECUTESYNC_EXECUTE_URL="https://...."
+      - EXECUTESYNC_EXECUTE_APIKEY_ID="123"
+      - EXECUTESYNC_EXECUTE_APIKEY_SECRET="456"
+      - EXECUTESYNC_WAIT=600
+    volumes:
+      - syncstate:/var/run/execute-sync
+    restart: unless-stopped
+
+volumes:
+  syncstate:
+```
+
+Or you can rely on the .env file.
+
+```docker
+services:
+  sync:
+    image: ghcr.io/afenav/execute-sync:${TAG:-latest}
     env_file:
       - .env
     volumes:
