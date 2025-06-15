@@ -1,4 +1,4 @@
-`execute-sync` is a standalone tool for efficiently pulling data from Execute, using Execute's fetch APIs, and pushing that data into a 3rd party database/warehouse.
+`execute-sync` is a standalone tool for efficiently pulling data from Execute, using Execute's fetch APIs, and pushing that data into a 3rd party database/warehouse.  It can be run as a standalone executable or with [[Docker]] (preferred).
 
 The general approach is...
 1. Execute-Sync connects to Execute (over HTTPS, using an API Key) and fetches all documents (AFE, WELL, PARTNER, USER, ...) that have changed since the last sync date (stored in `last_sync_date.txt`)
@@ -42,7 +42,7 @@ flowchart LR
 
 ```
 
-Currently supported are:
+Currently supported target database platforms are:
 * [[Snowflake]]
 * [[SQL Server & Azure SQL]]
 * [[SQLite]] - primarily for local testing
