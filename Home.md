@@ -1,5 +1,7 @@
 `execute-sync` is a standalone tool for efficiently pulling data from Execute, using Execute's fetch APIs, and pushing that data into a 3rd party database/warehouse.  It can be run as a standalone executable or with [[Docker]] (preferred).
 
+# Overview
+
 The general approach is...
 1. Execute-Sync connects to Execute (over HTTPS, using an API Key) and fetches all documents (AFE, WELL, PARTNER, USER, ...) that have changed since the last sync date (stored in `last_sync_date.txt`)
 2. Records are **appended** to the `EXECUTE_DOCUMENTS` table and marked with a `BATCH_DATE`.  This means that the same document will exist in the `EXECUTE_DOCUMENTS` table multiple times.  (this streamlines the upload of data by avoiding the need to upsert)
