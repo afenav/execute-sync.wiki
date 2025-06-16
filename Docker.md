@@ -7,16 +7,15 @@ Assuming you've defined the necessary variables in a local `.env` file, you can 
 Running Execute-Sync can be as easy as...
 
 ```
-docker run --rm -it --env-file .env ghcr.io/afenav/execute-sync 
+docker run --env-file .env ghcr.io/afenav/execute-sync 
 ```
 
 Better yet, mount `/var/run/execute-sync` to a local folder so that state is preserved across runs.
 
 ```
-mkdir -p state && chown 6001:6001
-docker run --rm -it --env-file .env -v ./state:/var/run/execute-sync ghcr.io/afenav/execute-sync 
+docker volume create execute_sync
+docker run --env-file .env -v execute_sync:/var/run/execute-sync ghcr.io/afenav/execute-sync 
 ```
-
 Similarly, you could do the same with Docker Compose.
 
 ```docker
