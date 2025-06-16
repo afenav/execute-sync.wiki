@@ -2,8 +2,8 @@
 2. [[Configuration]]
 3. [[Docker Support | Docker]]
 4. [[The Schema | Schema]]
-4. Databases
+5. Databases
    * [[Snowflake]]
    * [[SQL Server & Azure SQL]]
    * [[SQLite]]
-5. [[Development]]
+6. [[Development]]
