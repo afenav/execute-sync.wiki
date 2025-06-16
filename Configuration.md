@@ -16,6 +16,8 @@ GLOBAL OPTIONS:
    --log-file value                 Write logs to this file instead of STDERR [$EXECUTESYNC_LOG_FILE]
 ```
 
+# Minimum Configuration 
+
 The minimum configuration required for Execute-Sync is:
 1. Execute Connection Information
     * Execute API URL
@@ -25,7 +27,77 @@ The minimum configuration required for Execute-Sync is:
     * Database DSN
     * Database Type
 
-Most configuration settings can be configured via. environment variables (preferred) or via. CLI arguments.
+# Configuration Modes
+
+Most configuration settings can be configured via. environment variables, a `.env` file in the current working directory, or via. CLI arguments.
+
+## Environment Variables
+Execute-Sync looks for settings via. environment variables (prefixed with `EXECUTESYNC_`).
+
+```
+export EXECUTESYNC_DATABASE_TYPE=GOSQLITE
+export EXECUTESYNC_DATABASE_DSN=./execute.sqlite
+export EXECUTESYNC_EXECUTE_URL=https://executedemo.demo.com
+export EXECUTESYNC_EXECUTE_APIKEY_ID=b19...
+export EXECUTESYNC_EXECUTE_APIKEY_SECRET=bkL...
+export EXECUTESYNC_WAIT=10
+```
+
+You can confirm that Execute-Sync sees this configuration with:
+
+```
+execute-sync config
+```
+
+And you can kick-off a sync with:
+
+```
+execute-sync sync
+```
+
+This mode is probably most commonly used for containerized environments.
+
+## `.env` File
+
+Here is a sample `.env` file which will take effect if placed in the current working directory.
+
+```
+EXECUTESYNC_DATABASE_TYPE=GOSQLITE
+EXECUTESYNC_DATABASE_DSN=./execute.sqlite
+EXECUTESYNC_EXECUTE_URL=https://executedemo.demo.com
+EXECUTESYNC_EXECUTE_APIKEY_ID=b19...
+EXECUTESYNC_EXECUTE_APIKEY_SECRET=bkL...
+EXECUTESYNC_WAIT=10
+```
+
+You can confirm that Execute-Sync sees this configuration with:
+
+```
+execute-sync config
+```
+
+And you can kick-off a sync with:
+
+```
+execute-sync sync
+```
+
+## Command Line Arguments
+
+Finally, Execute-Sync supports setting all configuration values via. command-line arguments.
+
+```
+execute-sync \
+  --database-type=GOSQLITE \
+  --database-dsn=./execute.sqlite \
+  --execute-url=https://executedemo.demo.com \
+  --execute-key-id=b19... \
+  --execute-key-secret=bkL... \
+  --wait 10 \
+  sync
+```
+
+Note: It's usually not a best practice to specify secrets such as the DSN or SECRET as CLI arguments since those are often visible in process lists.
 
 # Performance Tuning
 
