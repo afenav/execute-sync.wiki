@@ -42,6 +42,29 @@ flowchart LR
 
 ```
 
+# Basic Usage
+
+Running `execute-sync -h` will list help.
+
+Execute-Sync requires some basic [[configuration|Configuration]] to get started. 
+
+Execute-Sync typically is run in one of two modes:
+
+1. In **Sync Mode** (`execute-sync sync`), execute-sync will periodically (based on the *Wait* parameter) poll Execute for documents changed since the last successful sync and push just those records into the warehouse database.  In those mode, Execute-Sync stays running indefinately.
+2. In **Push Mode** (`execute-sync push`), execute-sync will poll Execute for documents changes since the last successful run and push just those records into the warehouse database, and then terminate.  This mode is primarily used when an external scheduler is in use (Windows Task Scheduler, CRON, ...), or manually to force a complete re-sync of the database (`execute-sync push -f`).
+
+In both Sync and Push mode, execute-sync will create the `EXECUTE_DOCUMENTS` table (which stores the underlying data), and any other objects required for loading data.
+
+Execute-Sync's **Create Views** command (`execute-sync create_views`) will create or update helped views which flatten the data from `EXECUTE_DOCUMENTS` and make it easier to query.  Note that this is manually and must be re-run any time you'd like your warehouse to reflect schema changes from Execute (i.e. after a upgrade or after adding new custom fields).
+
+Execute-Sync's **Clone** command (`execute-sync clone`) is helpful for forcing the warehouse database to be up-to-date with Execute.  This command essentially does a force push (`execute-sync push -f`) and a create views (`execute-sync create_views`) in one lovely streamlined command.
+
+If you regularly use the `-f` argument to force a complete push, you'll end up with redundant data in the `EXECUTE_DOCUMENTS` table.  You can remove unnecessary/redundant data with `execute-sync prune`.
+
+Finally, as new versions of Execute-Sync are released, you may see a warning that you should upgrade.  Execute-Sync's **upgrade** command (`execute-sync upgrade`) will download the latest version and replace the current version with that! (Note: This is for non-containerized usage.  For containerized instances, upgrade the container instead.) 
+
+# Supported Platforms
+
 Currently supported target database platforms are:
 * [[Snowflake]]
 * [[SQL Server & Azure SQL]]
