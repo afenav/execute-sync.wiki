@@ -83,3 +83,12 @@ EXECUTESYNC_EXECUTE_APIKEY_ID=...
 EXECUTESYNC_EXECUTE_APIKEY_SECRET=...
 ```
 
+## Self-signed SQL Server TLS Certificates
+
+If running against a SQL Server instance with a self-signed certificate, execute-sync may fail to connect.
+
+Adding the following environment variable (or in .env) may be required to resolve the issue.
+
+```
+GODEBUG=x509negativeserial=1
+```
