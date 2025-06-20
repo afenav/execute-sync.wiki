@@ -57,9 +57,11 @@ execute-sync sync
 
 This mode is probably most commonly used for containerized environments.
 
-## `.env` File
+## `.env` or `config.env` File
 
-Here is a sample `.env` file which will take effect if placed in the current working directory.
+Execute-Sync looks for a file called `.env`, and then `config.env` in the current working directory as a source of configuration (rather than environment variables or command-line arguments).
+
+Here is a sample file which will take effect if placed in the current working directory.
 
 ```
 EXECUTESYNC_DATABASE_TYPE=GOSQLITE
