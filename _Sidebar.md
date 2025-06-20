@@ -4,6 +4,7 @@
 4. [[The Schema | Schema]]
 5. Databases
    * [[Snowflake]]
+   * [[Databricks]]
    * [[SQL Server & Azure SQL]]
    * [[SQLite]]
 6. [[Development]]
