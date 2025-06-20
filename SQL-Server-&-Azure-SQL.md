@@ -21,7 +21,7 @@ flowchart TD
   B2 -->|GET Schema + Updates<br>since last_sync_date<br>HTTPs| A2
   B2 -->|Push Document Data| D4
 
-  subgraph Snowflake
+  subgraph SQL_Server
     D4[<b>Table</b><br>EXECUTE_DOCUMENTS]
 
     D4 --> V1[<b>View</b><br>EXECUTE_DOCUMENTS_LATEST_ALL_VERSIONS]
