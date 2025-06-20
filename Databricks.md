@@ -22,7 +22,7 @@ flowchart TD
   B2 -->|Push Document Data| D3
 
   subgraph Databricks
-    D3[<b>DBFS</b>]
+    D3[<b>DBFS</b><br>Temporary CSV Files]
     D4[<b>Table</b><br>EXECUTE_DOCUMENTS]
     D3 -->|Ingest CSV Data| D4
 
