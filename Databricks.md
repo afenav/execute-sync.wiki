@@ -1,6 +1,6 @@
 # Overview
 
-Execute-Sync includes basic support for pushing Execute data into Databricks.  
+Execute-Sync includes support for pushing Execute data into Databricks.  
 
 ```mermaid
 flowchart TD
@@ -19,10 +19,12 @@ flowchart TD
   end
 
   B2 -->|GET Schema + Updates<br>since last_sync_date<br>HTTPs| A2
-  B2 -->|Push Document Data| D4
+  B2 -->|Push Document Data| D3
 
   subgraph Databricks
+    D3[<b>DBFS</b>]
     D4[<b>Table</b><br>EXECUTE_DOCUMENTS]
+    D3 -->|Ingest CSV Data| D4
 
     D4 --> V1[<b>View</b><br>EXECUTE_DOCUMENTS_LATEST_ALL_VERSIONS]
     V1 --> V2[<b>View</b><br>EXECUTE_DOCUMENTS_LATEST]
@@ -55,6 +57,10 @@ databricks://token:{TOKEN}@{HOST}?http_path={HTTP_PATH}&catalog={CATALOG}&schema
 4. `{CATALOG}` is the catalog (i.e. `spark_catalog`).
 5. `{SCHEMA}` is the empty schema to write to.
 
+Note: Parameters like `HOST` and `HTTP_PATH` can be obtained from within the Databricks environment by navigating to "Compute", selecting your compute node, and selecting "JDBC/ODBC" under the "Advanced" section on the "Configuration" tab.
+
+<img width="1131" alt="databricks_config" src="https://github.com/user-attachments/assets/94c76604-7d64-4321-ab4d-c022d5dbd24c" />
+
 
 i.e. A basic `.env` file would look like...
 
@@ -67,3 +73,6 @@ EXECUTESYNC_EXECUTE_APIKEY_ID=...
 EXECUTESYNC_EXECUTE_APIKEY_SECRET=...
 ```
 
+# Unity Catalog v. S3/Blob Storage v. DBFS
+
+We recognize there are multiple storage options available in Databricks. Our goal with Execute-Sync is to provide a low-friction setup experience without requiring additional configuration for Unity Catalog, external buckets, or event-based triggers. DBFS offers a simple, built-in solution that minimizes complexity and setup effort, making it ideal for quick integration and reliable operation out of the box.
