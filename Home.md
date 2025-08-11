@@ -70,5 +70,6 @@ Finally, as new versions of Execute-Sync are released, you may see a warning tha
 Currently supported target database platforms are:
 * [[Snowflake]]
 * [[SQL Server & Azure SQL]]
+* [[Databricks]]
 * [[SQLite]] - primarily for local testing
 
