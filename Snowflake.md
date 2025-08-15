@@ -63,6 +63,7 @@ The DSN should be in the format:
 2. `{HOST}` is usually of the format `ORGANIZATION_NAME-ACCOUNT_NAME` (i.e. `123-ABC` or `123-abc.snowflakecomputing.com`)
 3. `{DATABASE}` and `{SCHEMA}` is the EMPTY target database that Execute Sync should write to.  The `{USER}` will permissions to manage this database/schema.
 2. `{PRIVATE_KEY}` is the PEM private key without the `----BEGIN...` header/footer and without line-breaks.
+  * Note: if generating a key manually, make sure you change any `/` to `_` and `+` to `-`
 
 
 i.e. A basic `.env` file would look like...
