@@ -116,7 +116,7 @@ By default, Execute-Sync logs status/warnings/errors to STRERR.
 * **Log Level** allows adjusting what level of log messages are included:
    * info - is the default and logs informational messages and warnings/errors
    * quiet - only logs warnings and errors.  Successful runs should show nothing.
-   * debug - is used for troubleshooting and includes detailed execution logs (including code callers)
+   * debug - is used for troubleshooting and includes detailed execution logs (including code callers and raw HTTP responses from Execute)
 
 * **Log File** allows appending logs to a file.  Note this disables ANSI colors, and does not include any sort of log rotation scheme.
 
