@@ -27,6 +27,8 @@ The minimum configuration required for Execute-Sync is:
     * Database DSN
     * Database Type
 
+> **NOTE**: Execute-Sync uses an the Execute API to fetch data and is subject to whatever permissions are configured in your system.  Typically this means you want to ensure that the API Key user has view rights for any documents you wish to sync into your warehouse.
+
 # Configuration Modes
 
 Most configuration settings can be configured via. environment variables, a `.env` file in the current working directory, or via. CLI arguments.
