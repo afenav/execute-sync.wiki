@@ -124,6 +124,18 @@ By default, Execute-Sync logs status/warnings/errors to STRERR.
 
 It is possible to include calculated fields from Execute by specifying the **Include Calcs** option.
 
+In your `.env` file or `config.env` or environment variable file:
+
+```
+EXECUTESYNC_INCLUDE_CALCS=true
+```
+
+Or via. command line:
+
+```
+execute-sync --include-calcs push -f
+```
+
 When enabling this setting, it's best to do a full-resync with `execute-sync clone` to ensure the underlying data includes calculated values, and the helper views are configured to show them.
 
 Note that because Execute-Sync's default sync/push mechanism only pulls data for documents which changed (someone created a new version and hit save) since the last sync, it will not include documents whose calculated field value changes due to a time-based element, or a change on another related document.  If calculated field values are required in the warehouse, a compromise may be to force a full push every night `execute-sync push -f`.
