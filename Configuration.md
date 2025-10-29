@@ -12,6 +12,7 @@ GLOBAL OPTIONS:
    --wait value                     Wait time in seconds (default: 600) [$EXECUTESYNC_WAIT]
    --chunk-size value, -c value     Chunk size for processing large data (default: 10000) [$EXECUTESYNC_CHUNK_SIZE]
    --include-calcs, -x              Include calculated values in fetch (default: false) [$EXECUTESYNC_INCLUDE_CALCS]
+   --hide-inactive, -a              Don't include inactive fields in helper views (default: false) [$EXECUTESYNC_HIDE_INACTIVE]
    --log-level value, -l value      Log level: quiet, info, debug (default: info) [$EXECUTESYNC_LOG_LEVEL]
    --log-file value                 Write logs to this file instead of STDERR [$EXECUTESYNC_LOG_FILE]
 ```
