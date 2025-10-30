@@ -43,9 +43,6 @@ flowchart TD
 
 # Connection String
 
-With Snowflake no longer supporting password-based authentication, the preferred mechanism for Execute Sync is `snowflake-jwt`.  Generating and formatting a certificate is tricky, so `execute-sync gen` is an easy option for creating the certificate in the required formats.
-
-
 The DSN should be in the format:
 
 ```
