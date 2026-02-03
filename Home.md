@@ -50,6 +50,8 @@ Running `execute-sync -h` will list help.
 
 Execute-Sync requires some basic [[configuration|Configuration]] to get started. 
 
+**Note: Execute-Sync enforces Execute view permissions.  If the user for the API key doesn't have access to see documents of a certain type, they won't be replicated into the warehouse database.  If stuff is missing, always check permissions.**
+
 Execute-Sync typically is run in one of two modes:
 
 1. In **Sync Mode** (`execute-sync sync`), execute-sync will periodically (based on the *Wait* parameter) poll Execute for documents changed since the last successful sync and push just those records into the warehouse database.  In those mode, Execute-Sync stays running indefinately.
